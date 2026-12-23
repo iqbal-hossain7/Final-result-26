@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>গোপীগঞ্জ সরকারি প্রাথমিক বিদ্যালয় - ফলাফল ২০২৬</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Hind Siliguri,Arial,sans-serif}
+  body{background:#f0f7f0;padding:15px}
+  .box{max-width:650px;margin:0 auto;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+  .header{background:#0a6b2e;color:#fff;text-align:center;padding:20px 10px}
+  .header h1{font-size:24px;line-height:1.3}
+  .header p{font-size:14px;margin-top:5px;opacity:.9}
+  .title{text-align:center;padding:18px 10px 5px;font-size:20px;color:#0a6b2e}
+  .subtitle{text-align:center;color:#666;font-size:14px;margin-bottom:15px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 15px}
+  button{border:none;padding:16px 5px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;color:#fff}
+  .c1{background:#0a6b2e} .c2{background:#d35400} .c3{background:#2e86c1} .c4{background:#8e44ad} .c5{background:#c0392b}
+  button.active{outline:3px solid #000;transform:scale(.97)}
+  .result{padding:0 15px 20px;display:none}
+  .result img{width:100%;border:2px solid #ddd;border-radius:10px}
+  .note{text-align:center;font-size:13px;color:#555;padding:10px;background:#fff8c5;margin:0 15px 15px;border-radius:10px}
+  .footer{text-align:center;padding:12px;font-size:13px;color:#888}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="header">
+    <h1>গোপীগঞ্জ সরকারি প্রাথমিক বিদ্যালয়</h1>
+    <p>রাজাপুর, দাগনভূঞা, ফেনী</p>
+  </div>
+  <h2 class="title">📋 বার্ষিক পরীক্ষার ফলাফল ২০২৬</h2>
+  <p class="subtitle">নিচে তোমার শ্রেণিতে ক্লিক করো</p>
+  <div class="btns">
+    <button class="c1" onclick="showResult(1,this)">১ম শ্রেণি</button>
+    <button class="c2" onclick="showResult(2,this)">২য় শ্রেণি</button>
+    <button class="c3" onclick="showResult(3,this)">৩য় শ্রেণি</button>
+    <button class="c4" onclick="showResult(4,this)">৪র্থ শ্রেণি</button>
+    <button class="c5" onclick="showResult(5,this)" style="grid-column:span 2">৫ম শ্রেণি</button>
+  </div>
+  <div class="note">👆 উপরে তোমার শ্রেণিতে ক্লিক করলেই ফলাফলের ছবি দেখতে পাবা।</div>
+  <div id="resultBox" class="result">
+    <img id="resultImg" src="" alt="ফলাফল">
+  </div>
+  <div class="footer">শিক্ষাই জাতির মেরুদণ্ড ❤️<br>সম্পাদক - ইকবাল স্যার</div>
+</div>
+<script>
+function showResult(cls, btn){
+  document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const images = {1:"class1.jpg",2:"class2.jpg",3:"class3.jpg",4:"class4.jpg",5:"class5.jpg"};
+  document.getElementById('resultImg').src = images[cls];
+  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
